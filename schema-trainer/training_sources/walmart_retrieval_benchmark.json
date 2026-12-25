@@ -1,0 +1,1825 @@
+{
+  "name": "Walmart-style commerce schema retrieval benchmark",
+  "top_k": 10,
+  "cases": [
+    {
+      "id": "master_customer_daily_orders",
+      "question": "Show the number of orders Trend Master placed each day during the last year.",
+      "required_tables": [
+        "retail.customers",
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.customers.customer_id",
+        "retail.orders.customer_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_id"
+      ]
+    },
+    {
+      "id": "weekly_checkout_sales",
+      "question": "Show weekly order count and checkout sales for the last year, excluding cancelled orders.",
+      "required_tables": [
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.orders.total_amount"
+      ]
+    },
+    {
+      "id": "subcategory_item_sales",
+      "question": "Show monthly item sales and distinct orders by subcategory for the rolling last year, excluding cancelled orders.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ]
+    },
+    {
+      "id": "top_level_category_sales",
+      "question": "Roll up monthly item sales to top-level categories, including products under nested subcategories.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ]
+    },
+    {
+      "id": "product_brand_sales",
+      "question": "Which product brands generated the most item sales by month?",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.products.brand"
+      ]
+    },
+    {
+      "id": "seller_sales",
+      "question": "Compare monthly sales by seller, using the seller recorded on each purchased line.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.seller_id",
+        "retail.order_items.line_total",
+        "retail.sellers.seller_id",
+        "retail.sellers.seller_name"
+      ]
+    },
+    {
+      "id": "captured_payment_methods",
+      "question": "Show captured payment amount by payment method and month.",
+      "required_tables": [
+        "retail.payments"
+      ],
+      "required_columns": [
+        "retail.payments.paid_at",
+        "retail.payments.payment_method",
+        "retail.payments.payment_status",
+        "retail.payments.amount"
+      ]
+    },
+    {
+      "id": "shipment_status_trend",
+      "question": "Trend shipment counts by month and shipment status.",
+      "required_tables": [
+        "retail.shipments"
+      ],
+      "required_columns": [
+        "retail.shipments.shipped_at",
+        "retail.shipments.shipment_status",
+        "retail.shipments.shipment_id"
+      ]
+    },
+    {
+      "id": "delivery_time_by_carrier",
+      "question": "Compare delivery time by carrier using shipped and delivered timestamps.",
+      "required_tables": [
+        "retail.shipments"
+      ],
+      "required_columns": [
+        "retail.shipments.carrier",
+        "retail.shipments.shipped_at",
+        "retail.shipments.delivered_at"
+      ]
+    },
+    {
+      "id": "returns_by_reason",
+      "question": "Show return counts by requested month, reason, and return status.",
+      "required_tables": [
+        "retail.returns"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.reason",
+        "retail.returns.return_status",
+        "retail.returns.return_id"
+      ]
+    },
+    {
+      "id": "refunds_by_product",
+      "question": "How much refund was issued by product and month for returned items?",
+      "required_tables": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products"
+      ],
+      "required_columns": [
+        "retail.returns.resolved_at",
+        "retail.return_items.return_id",
+        "retail.return_items.order_item_id",
+        "retail.return_items.refund_amount",
+        "retail.order_items.order_item_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_name"
+      ]
+    },
+    {
+      "id": "published_review_trend",
+      "question": "Show monthly average rating and review count for published product reviews.",
+      "required_tables": [
+        "retail.reviews",
+        "retail.products"
+      ],
+      "required_columns": [
+        "retail.reviews.created_at",
+        "retail.reviews.rating",
+        "retail.reviews.review_status",
+        "retail.reviews.product_id",
+        "retail.products.product_id",
+        "retail.products.product_name"
+      ]
+    },
+    {
+      "id": "available_inventory_by_warehouse",
+      "question": "Show available units by warehouse city and product variant.",
+      "required_tables": [
+        "retail.inventory",
+        "retail.warehouses",
+        "retail.product_variants"
+      ],
+      "required_columns": [
+        "retail.inventory.variant_id",
+        "retail.inventory.warehouse_id",
+        "retail.inventory.quantity_on_hand",
+        "retail.inventory.quantity_reserved",
+        "retail.warehouses.warehouse_id",
+        "retail.warehouses.city",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.variant_name"
+      ]
+    },
+    {
+      "id": "abandoned_carts",
+      "question": "Count abandoned carts by month and customer versus guest cart type.",
+      "required_tables": [
+        "retail.carts"
+      ],
+      "required_columns": [
+        "retail.carts.created_at",
+        "retail.carts.status",
+        "retail.carts.customer_id",
+        "retail.carts.session_token"
+      ]
+    },
+    {
+      "id": "promotion_discounts",
+      "question": "Show realized promotion discounts by promotion code and order month.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_promotions",
+        "retail.promotions"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_id",
+        "retail.order_promotions.order_id",
+        "retail.order_promotions.promotion_id",
+        "retail.order_promotions.discount_amount",
+        "retail.promotions.promotion_id",
+        "retail.promotions.promo_code"
+      ]
+    },
+    {
+      "id": "customer_signup_cohorts",
+      "question": "Count newly created customer accounts by month and account status.",
+      "required_tables": [
+        "retail.customers"
+      ],
+      "required_columns": [
+        "retail.customers.created_at",
+        "retail.customers.account_status",
+        "retail.customers.customer_id"
+      ]
+    },
+    {
+      "id": "orders_by_shipping_city",
+      "question": "Count orders by the shipping address city and month.",
+      "required_tables": [
+        "retail.orders",
+        "retail.customer_addresses"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.shipping_address_id",
+        "retail.customer_addresses.address_id",
+        "retail.customer_addresses.city"
+      ]
+    },
+    {
+      "id": "category_tree",
+      "question": "List each category with its immediate parent category, including top-level categories.",
+      "required_tables": [
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ]
+    },
+    {
+      "id": "checkout_totals_grain",
+      "question": "Show monthly checkout sales and order counts without double counting an order.",
+      "required_tables": [
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_id",
+        "retail.orders.order_status",
+        "retail.orders.total_amount"
+      ],
+      "required_concepts": [
+        "total_amount` once per order",
+        "duplicate an order amount"
+      ]
+    },
+    {
+      "id": "weekly_units_and_item_sales",
+      "question": "Show weekly units sold and item sales, excluding cancelled orders.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_id",
+        "retail.order_items.quantity",
+        "retail.order_items.line_total"
+      ],
+      "required_concepts": [
+        "order_items.line_total",
+        "quantity is a count of units",
+        "exclude cancelled"
+      ]
+    },
+    {
+      "id": "delivered_shipment_duration",
+      "question": "Calculate average delivery days for delivered shipments, grouped by week.",
+      "required_tables": [
+        "retail.shipments"
+      ],
+      "required_columns": [
+        "retail.shipments.shipment_status",
+        "retail.shipments.shipped_at",
+        "retail.shipments.delivered_at"
+      ],
+      "required_concepts": [
+        "delivered_at",
+        "shipped_at",
+        "null"
+      ]
+    },
+    {
+      "id": "unresolved_returns_by_customer",
+      "question": "Count unresolved return cases by customer.",
+      "required_tables": [
+        "retail.returns",
+        "retail.customers"
+      ],
+      "required_columns": [
+        "retail.returns.customer_id",
+        "retail.returns.return_status",
+        "retail.returns.resolved_at",
+        "retail.customers.customer_id"
+      ],
+      "required_concepts": [
+        "resolved_at is null",
+        "return_status"
+      ]
+    },
+    {
+      "id": "review_scores_by_category",
+      "question": "Show average published review rating by leaf category.",
+      "required_tables": [
+        "retail.reviews",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.reviews.review_status",
+        "retail.reviews.rating",
+        "retail.reviews.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "review_status = 'published'",
+        "is_primary = true"
+      ]
+    },
+    {
+      "id": "failed_payments_by_month",
+      "question": "Trend failed payment counts and amounts by payment method and month.",
+      "required_tables": [
+        "retail.payments"
+      ],
+      "required_columns": [
+        "retail.payments.paid_at",
+        "retail.payments.payment_method",
+        "retail.payments.payment_status",
+        "retail.payments.amount"
+      ],
+      "required_concepts": [
+        "payment_status",
+        "payment_method"
+      ]
+    },
+    {
+      "id": "cart_conversion_rate",
+      "question": "Calculate the monthly cart conversion rate from converted carts divided by all carts.",
+      "required_tables": [
+        "retail.carts"
+      ],
+      "required_columns": [
+        "retail.carts.cart_id",
+        "retail.carts.created_at",
+        "retail.carts.status"
+      ],
+      "required_concepts": [
+        "converted",
+        "all carts",
+        "carts.status"
+      ]
+    },
+    {
+      "id": "product_counts_by_root_category",
+      "question": "Count distinct products under each top-level category, including nested subcategories.",
+      "required_tables": [
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "top-level category",
+        "recursive",
+        "is_primary"
+      ]
+    },
+    {
+      "id": "seller_type_sales",
+      "question": "Compare monthly item sales for first-party and marketplace sellers using seller at purchase time.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.order_items.order_id",
+        "retail.order_items.seller_id",
+        "retail.order_items.line_total",
+        "retail.sellers.seller_id",
+        "retail.sellers.seller_type",
+        "retail.sellers.seller_name"
+      ],
+      "required_concepts": [
+        "seller at purchase",
+        "first_party",
+        "marketplace"
+      ]
+    },
+    {
+      "id": "orders_by_currency",
+      "question": "Show yearly order counts and checkout totals separately for each currency.",
+      "required_tables": [
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_id",
+        "retail.orders.total_amount",
+        "retail.orders.currency_code"
+      ],
+      "required_concepts": [
+        "currency_code",
+        "convert currencies"
+      ]
+    },
+    {
+      "id": "return_resolution_days",
+      "question": "Show average return resolution time by requested month for resolved return cases.",
+      "required_tables": [
+        "retail.returns"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.resolved_at",
+        "retail.returns.return_status"
+      ],
+      "required_concepts": [
+        "resolved_at",
+        "requested_at",
+        "resolved_at IS NOT NULL"
+      ]
+    },
+    {
+      "id": "inventory_variant_labels",
+      "question": "Show available inventory by warehouse city and human-readable product variant name.",
+      "required_tables": [
+        "retail.inventory",
+        "retail.warehouses",
+        "retail.product_variants"
+      ],
+      "required_columns": [
+        "retail.inventory.variant_id",
+        "retail.inventory.warehouse_id",
+        "retail.inventory.quantity_on_hand",
+        "retail.inventory.quantity_reserved",
+        "retail.warehouses.city",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.variant_name"
+      ],
+      "required_concepts": [
+        "quantity_on_hand - quantity_reserved",
+        "variant_name",
+        "position snapshot"
+      ]
+    },
+    {
+      "id": "monthly_seller_subcategory_sales",
+      "question": "Show monthly item sales and distinct order counts by purchase-time seller and primary leaf subcategory for a date range.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_id",
+        "retail.order_items.seller_id",
+        "retail.order_items.variant_id",
+        "retail.order_items.line_total",
+        "retail.sellers.seller_id",
+        "retail.sellers.seller_name",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "purchase-time seller",
+        "count(DISTINCT o.order_id)",
+        "is_primary = true",
+        "half-open boundaries"
+      ]
+    },
+    {
+      "id": "monthly_checkout_and_captured_payments",
+      "question": "Compare monthly checkout sales with captured payment amounts without duplicating orders that have multiple payment rows.",
+      "required_tables": [
+        "retail.orders",
+        "retail.payments"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.total_amount",
+        "retail.payments.order_id",
+        "retail.payments.payment_status",
+        "retail.payments.amount"
+      ],
+      "required_concepts": [
+        "aggregate captured payment amounts",
+        "multiple rows per order",
+        "orders.ordered_at",
+        "orders.total_amount",
+        "payments.amount"
+      ]
+    },
+    {
+      "id": "signup_cohort_order_activity",
+      "question": "For each customer signup month, show how many distinct customers placed orders in each later order month.",
+      "required_tables": [
+        "retail.customers",
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.customers.customer_id",
+        "retail.customers.created_at",
+        "retail.orders.customer_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_id"
+      ],
+      "required_concepts": [
+        "created_at",
+        "ordered_at",
+        "different dates",
+        "after signup"
+      ]
+    },
+    {
+      "id": "monthly_returned_unit_ratio_by_category",
+      "question": "Compare units returned with units sold by order month and primary leaf subcategory, using the original purchase month for returns.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.returns",
+        "retail.return_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_item_id",
+        "retail.order_items.quantity",
+        "retail.return_items.return_id",
+        "retail.return_items.order_item_id",
+        "retail.return_items.quantity",
+        "retail.returns.order_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "returned-unit-to-sold-unit ratio",
+        "same month",
+        "not a distinct-order return rate",
+        "is_primary"
+      ]
+    },
+    {
+      "id": "year_over_year_monthly_sales",
+      "question": "Compare monthly checkout sales for the same calendar month across 2024 and 2025.",
+      "required_tables": [
+        "retail.orders"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.orders.total_amount"
+      ],
+      "required_concepts": [
+        "same calendar month across years",
+        "half-open boundaries",
+        "cancelled"
+      ]
+    },
+    {
+      "id": "weekly_delivery_duration_by_warehouse",
+      "question": "For 2025, show weekly average delivery duration and delivered shipment count by warehouse city.",
+      "required_tables": [
+        "retail.shipments",
+        "retail.warehouses"
+      ],
+      "required_columns": [
+        "retail.shipments.warehouse_id",
+        "retail.shipments.shipped_at",
+        "retail.shipments.delivered_at",
+        "retail.shipments.shipment_status",
+        "retail.shipments.shipment_id",
+        "retail.warehouses.warehouse_id",
+        "retail.warehouses.city"
+      ],
+      "required_concepts": [
+        "delivered_at - shipped_at",
+        "not time from order placement",
+        "delivered"
+      ]
+    },
+    {
+      "id": "weekly_order_activity_by_subcategory",
+      "question": "For an explicit date range, show weekly order counts, sold units, and item sales by leaf subcategory.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.order_items.quantity",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('week'",
+        "count(DISTINCT o.order_id)",
+        "is_primary = true",
+        "order_status <> 'cancelled'"
+      ]
+    },
+    {
+      "id": "monthly_order_activity_by_subcategory",
+      "question": "For a supplied start and end date, show monthly distinct orders and item sales by primary subcategory.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.order_id",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('month'",
+        "ordered_at >=",
+        "ordered_at <",
+        "half-open"
+      ]
+    },
+    {
+      "id": "yearly_order_activity_by_root_category",
+      "question": "Show yearly distinct order counts and item sales by top-level category, including deeply nested subcategories.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('year'",
+        "category_ancestors",
+        "parent_category_id IS NULL",
+        "is_primary = true"
+      ]
+    },
+    {
+      "id": "bounded_daily_orders_by_category",
+      "question": "For a specific inclusive-start and exclusive-end date range, show daily order activity and item sales by category and subcategory.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.orders.order_id",
+        "retail.order_items.line_total",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "inclusive start",
+        "exclusive end",
+        "date_trunc('day'",
+        "is_primary = true"
+      ]
+    },
+    {
+      "id": "weekly_return_activity_by_subcategory",
+      "question": "For a date range, show weekly return cases and returned units by the leaf category of the original purchased item.",
+      "required_tables": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.return_id",
+        "retail.return_items.return_id",
+        "retail.return_items.order_item_id",
+        "retail.return_items.quantity",
+        "retail.order_items.order_item_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "returns.requested_at",
+        "Change the date-trunc grain to",
+        "return case is one return row",
+        "return_items.quantity"
+      ]
+    },
+    {
+      "id": "monthly_return_activity_by_subcategory",
+      "question": "For an explicit date range, show monthly return cases, returned units, and status by original purchase subcategory.",
+      "required_tables": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.return_status",
+        "retail.returns.return_id",
+        "retail.return_items.return_id",
+        "retail.return_items.order_item_id",
+        "retail.return_items.quantity",
+        "retail.order_items.order_item_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "returns.requested_at",
+        "date_trunc('month'",
+        "count(DISTINCT r.return_id)",
+        "is_primary = true"
+      ]
+    },
+    {
+      "id": "yearly_return_activity_by_root_category",
+      "question": "Show yearly return cases and returned units by top-level category based on return request date.",
+      "required_tables": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.return_id",
+        "retail.return_items.return_id",
+        "retail.return_items.quantity",
+        "retail.order_items.order_item_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('year'",
+        "category_ancestors",
+        "parent_category_id IS NULL",
+        "returns.requested_at"
+      ]
+    },
+    {
+      "id": "bounded_return_activity_by_category",
+      "question": "For a specific start date and exclusive end date, count return cases by reason and original leaf subcategory.",
+      "required_tables": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.returns.requested_at",
+        "retail.returns.reason",
+        "retail.returns.return_id",
+        "retail.return_items.return_id",
+        "retail.return_items.order_item_id",
+        "retail.order_items.order_item_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "requested_at >=",
+        "requested_at <",
+        "half-open",
+        "original purchased order line"
+      ]
+    },
+    {
+      "id": "customers_and_cancelled_orders_by_subcategory",
+      "question": "For Cookware from December 1 through December 3, 2026 inclusive, count distinct customers across matching orders and count cancelled orders separately.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.customer_id",
+        "retail.orders.order_id",
+        "retail.orders.order_status",
+        "retail.orders.ordered_at",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "count(DISTINCT o.customer_id)",
+        "count(DISTINCT o.order_id) FILTER",
+        "order_status = 'cancelled'",
+        "ordered_at >= DATE '2026-12-01'",
+        "ordered_at < DATE '2026-12-04'",
+        "is_primary = true",
+        "c.category_name = 'Cookware'"
+      ]
+    },
+    {
+      "id": "average_weekly_orders_by_subcategory_current_month",
+      "question": "I need the average number of orders by each subcategory on a weekly basis for this month.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('week'",
+        "generate_series",
+        "count(DISTINCT o.order_id)",
+        "avg_orders_per_week",
+        "average weekly orders",
+        "zero-order weeks",
+        "include every order status",
+        "parent_category_id IS NOT NULL",
+        "week/category grid",
+        "LEFT JOIN"
+      ]
+    },
+    {
+      "id": "weekly_order_counts_each_subcategory_date_range",
+      "question": "Show each week's distinct order count for every subcategory from an inclusive start date to an exclusive end date, including empty weeks.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('week'",
+        "generate_series",
+        "count(DISTINCT o.order_id)",
+        "inclusive start and exclusive end",
+        "zero orders",
+        "include cancelled orders unless the user explicitly asks to exclude them",
+        "parent_category_id IS NOT NULL",
+        "LEFT JOIN"
+      ]
+    },
+    {
+      "id": "average_weekly_orders_by_subcategory_date_range",
+      "question": "For a supplied date range, calculate average weekly distinct orders for each subcategory, including weeks with no orders.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "average weekly orders",
+        "aggregate to one count per time bucket and dimension first",
+        "zero-count buckets",
+        "week/category grid",
+        "count(DISTINCT o.order_id)",
+        "include every order status",
+        "generate_series"
+      ]
+    },
+    {
+      "id": "monthly_order_counts_by_subcategory_date_range",
+      "question": "Show monthly distinct order counts by each primary subcategory for a supplied half-open date range.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('month'",
+        "count distinct order IDs",
+        "primary category ID",
+        "half-open date range",
+        "keep all order statuses",
+        "month/category grid"
+      ]
+    },
+    {
+      "id": "weekly_order_line_series_by_subcategory_current_month",
+      "question": "I need average of orders by each subcategory for every weekly of this month in chart format.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "one distinct order count for each week and non-root subcategory",
+        "each week is a separate point",
+        "each subcategory is a separate line",
+        "date_trunc('week'",
+        "week_start",
+        "seriesBy",
+        "valueKey",
+        "include every order status",
+        "Do not average or collapse away the weeks"
+      ]
+    },
+    {
+      "id": "daily_order_line_series_by_subcategory_month_to_date",
+      "question": "Show daily order counts for each subcategory this month as a line chart.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('day'",
+        "day_start",
+        "seriesBy=subcategory",
+        "valueKey=order_count",
+        "chartType=auto",
+        "day/subcategory grid",
+        "LEFT JOIN",
+        "daily x-axis"
+      ]
+    },
+    {
+      "id": "monthly_order_line_series_by_subcategory_date_range",
+      "question": "Show monthly order counts for each subcategory in a supplied date range as a line chart.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('month'",
+        "month_start",
+        "seriesBy=subcategory",
+        "valueKey=order_count",
+        "chartType=auto",
+        "month/subcategory grid",
+        "LEFT JOIN",
+        "monthly x-axis"
+      ]
+    },
+    {
+      "id": "yearly_order_line_series_by_subcategory_date_range",
+      "question": "Show yearly order counts for each subcategory over a supplied multi-year range as a line chart.",
+      "required_tables": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ],
+      "required_columns": [
+        "retail.orders.order_id",
+        "retail.orders.ordered_at",
+        "retail.orders.order_status",
+        "retail.order_items.order_id",
+        "retail.order_items.variant_id",
+        "retail.product_variants.variant_id",
+        "retail.product_variants.product_id",
+        "retail.products.product_id",
+        "retail.product_categories.product_id",
+        "retail.product_categories.category_id",
+        "retail.product_categories.is_primary",
+        "retail.categories.category_id",
+        "retail.categories.parent_category_id",
+        "retail.categories.category_name"
+      ],
+      "required_concepts": [
+        "date_trunc('year'",
+        "year_start",
+        "seriesBy=subcategory",
+        "valueKey=order_count",
+        "chartType=auto",
+        "year/subcategory grid",
+        "LEFT JOIN",
+        "yearly x-axis"
+      ]
+    }
+  ],
+  "required_join_paths": [
+    {
+      "case_id": "master_customer_daily_orders",
+      "anchors": [
+        "retail.customers",
+        "retail.orders"
+      ],
+      "path": [
+        "retail.customers",
+        "retail.orders"
+      ]
+    },
+    {
+      "case_id": "subcategory_item_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "top_level_category_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "product_brand_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.products"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products"
+      ]
+    },
+    {
+      "case_id": "seller_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.sellers"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers"
+      ]
+    },
+    {
+      "case_id": "refunds_by_product",
+      "anchors": [
+        "retail.returns",
+        "retail.products"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products"
+      ]
+    },
+    {
+      "case_id": "published_review_trend",
+      "anchors": [
+        "retail.reviews",
+        "retail.products"
+      ],
+      "path": [
+        "retail.reviews",
+        "retail.products"
+      ]
+    },
+    {
+      "case_id": "promotion_discounts",
+      "anchors": [
+        "retail.orders",
+        "retail.promotions"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_promotions",
+        "retail.promotions"
+      ]
+    },
+    {
+      "case_id": "orders_by_shipping_city",
+      "anchors": [
+        "retail.orders",
+        "retail.customer_addresses"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.customer_addresses"
+      ]
+    },
+    {
+      "case_id": "weekly_units_and_item_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.order_items"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items"
+      ]
+    },
+    {
+      "case_id": "unresolved_returns_by_customer",
+      "anchors": [
+        "retail.returns",
+        "retail.customers"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.customers"
+      ]
+    },
+    {
+      "case_id": "review_scores_by_category",
+      "anchors": [
+        "retail.reviews",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.reviews",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "product_counts_by_root_category",
+      "anchors": [
+        "retail.products",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "seller_type_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.sellers"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers"
+      ]
+    },
+    {
+      "case_id": "inventory_variant_labels",
+      "anchors": [
+        "retail.warehouses",
+        "retail.product_variants"
+      ],
+      "path": [
+        "retail.warehouses",
+        "retail.inventory",
+        "retail.product_variants"
+      ]
+    },
+    {
+      "case_id": "monthly_seller_subcategory_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.sellers"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.sellers"
+      ]
+    },
+    {
+      "case_id": "monthly_seller_subcategory_sales",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_checkout_and_captured_payments",
+      "anchors": [
+        "retail.orders",
+        "retail.payments"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.payments"
+      ]
+    },
+    {
+      "case_id": "signup_cohort_order_activity",
+      "anchors": [
+        "retail.customers",
+        "retail.orders"
+      ],
+      "path": [
+        "retail.customers",
+        "retail.orders"
+      ]
+    },
+    {
+      "case_id": "monthly_returned_unit_ratio_by_category",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_returned_unit_ratio_by_category",
+      "anchors": [
+        "retail.returns",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "weekly_delivery_duration_by_warehouse",
+      "anchors": [
+        "retail.shipments",
+        "retail.warehouses"
+      ],
+      "path": [
+        "retail.shipments",
+        "retail.warehouses"
+      ]
+    },
+    {
+      "case_id": "weekly_order_activity_by_subcategory",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_order_activity_by_subcategory",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "yearly_order_activity_by_root_category",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "bounded_daily_orders_by_category",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "weekly_return_activity_by_subcategory",
+      "anchors": [
+        "retail.returns",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_return_activity_by_subcategory",
+      "anchors": [
+        "retail.returns",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "yearly_return_activity_by_root_category",
+      "anchors": [
+        "retail.returns",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "bounded_return_activity_by_category",
+      "anchors": [
+        "retail.returns",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.returns",
+        "retail.return_items",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "customers_and_cancelled_orders_by_subcategory",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "average_weekly_orders_by_subcategory_current_month",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "weekly_order_counts_each_subcategory_date_range",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "average_weekly_orders_by_subcategory_date_range",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_order_counts_by_subcategory_date_range",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "weekly_order_line_series_by_subcategory_current_month",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "daily_order_line_series_by_subcategory_month_to_date",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "monthly_order_line_series_by_subcategory_date_range",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    },
+    {
+      "case_id": "yearly_order_line_series_by_subcategory_date_range",
+      "anchors": [
+        "retail.orders",
+        "retail.categories"
+      ],
+      "path": [
+        "retail.orders",
+        "retail.order_items",
+        "retail.product_variants",
+        "retail.products",
+        "retail.product_categories",
+        "retail.categories"
+      ]
+    }
+  ]
+}
