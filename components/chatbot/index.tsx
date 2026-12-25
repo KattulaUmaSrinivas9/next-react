@@ -20,7 +20,7 @@ export default function Chatbot() {
       type: "form",
       purpose: "login",
       title: "Sign in to chat",
-      description: "Choose a username. Use the shared demo password to continue.",
+      description: "Enter the demo username and password configured for this app.",
       submitLabel: "Sign in",
     },
   ]);
@@ -93,7 +93,7 @@ export default function Chatbot() {
       type: "form",
       purpose: "login",
       title: "Sign in to chat",
-      description: "Choose a username. Use the shared demo password to continue.",
+      description: "Enter the demo username and password configured for this app.",
       submitLabel: "Sign in",
     }]);
   }

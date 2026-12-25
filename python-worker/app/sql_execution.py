@@ -16,6 +16,19 @@ from sqlglot import exp
 
 MAX_RESULT_ROWS = 500
 STATEMENT_TIMEOUT_MS = 10_000
+BLOCKED_FUNCTIONS = {
+    "dblink",
+    "lo_export",
+    "lo_import",
+    "nextval",
+    "pg_ls_dir",
+    "pg_read_binary_file",
+    "pg_read_file",
+    "pg_sleep",
+    "pg_stat_file",
+    "set_config",
+    "setval",
+}
 _SQL_FENCE = re.compile(r"^```(?:sql)?\s*\n?(.*?)\n?```$", re.IGNORECASE | re.DOTALL)
 logger = logging.getLogger(__name__)
 
@@ -31,13 +44,32 @@ def resolve_sql_query(message: str) -> str | None:
     return None
 
 
-def _validate_query(query: str) -> None:
+def _validate_query(query: str, allowed_tables: set[str] | None = None) -> None:
     try:
         statements = sqlglot.parse(query, read="postgres")
     except sqlglot.errors.ParseError as exc:
         raise ValueError("I couldn't parse that SQL query. Please check its syntax.") from exc
     if len(statements) != 1 or statements[0] is None or not isinstance(statements[0], exp.Query):
         raise ValueError("Only one read-only SELECT query is allowed per message.")
+    for function in statements[0].find_all(exp.Func):
+        function_name = (
+            function.name if isinstance(function, exp.Anonymous) else function.sql_name()
+        ).casefold()
+        if function_name in BLOCKED_FUNCTIONS:
+            raise ValueError(f"The query uses a function that is not allowed: {function_name}.")
+    if allowed_tables is not None:
+        cte_names = {
+            cte.alias_or_name.casefold()
+            for cte in statements[0].find_all(exp.CTE)
+            if cte.alias_or_name
+        }
+        for table in statements[0].find_all(exp.Table):
+            # CTE references are query-local names, not database tables.
+            if not table.db and not table.catalog and table.name.casefold() in cte_names:
+                continue
+            qualified_name = ".".join(part for part in (table.db, table.name) if part)
+            if qualified_name not in allowed_tables:
+                raise ValueError(f"The generated query referenced a table outside the retrieved schema: {qualified_name}.")
 
 
 def _cell_value(value: Any) -> str | int | float:
@@ -48,7 +80,7 @@ def _cell_value(value: Any) -> str | int | float:
     if isinstance(value, int | float):
         return value
     if isinstance(value, Decimal):
-        return str(value)
+        return float(value)
     if isinstance(value, (date, datetime, time, UUID)):
         return value.isoformat() if hasattr(value, "isoformat") else str(value)
     if isinstance(value, (dict, list)):
@@ -76,9 +108,9 @@ def _run_query(query: str, database_url: str) -> dict[str, Any]:
     return {"type": "table", "title": title, "columns": columns, "rows": rows}
 
 
-async def execute_read_query(query: str) -> dict[str, Any]:
+async def execute_read_query(query: str, allowed_tables: set[str] | None = None) -> dict[str, Any]:
     """Execute a single SELECT in a read-only transaction with bounded runtime/results."""
-    _validate_query(query)
+    _validate_query(query, allowed_tables)
     database_url = os.getenv("DATABASE_URL") or os.getenv("NEON_DATABASE_URL")
     if not database_url:
         return {

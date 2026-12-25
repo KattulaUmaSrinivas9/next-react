@@ -9,7 +9,16 @@ export type AssistantResponse =
   | { type: "form"; purpose: "login"; title: string; description?: string; submitLabel: string }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "video"; src: string; caption?: string }
-  | { type: "chart"; title: string; chartType: "bar" | "line" | "pie"; data: ChartPoint[]; xKey: string; series: ChartSeries[] }
+  | {
+      type: "chart";
+      title: string;
+      chartType?: "auto" | "bar" | "line" | "pie";
+      data: ChartPoint[];
+      xKey: string;
+      series?: ChartSeries[];
+      seriesBy?: string;
+      valueKey?: string;
+    }
   | { type: "table"; title: string; columns: string[]; rows: TableRow[] };
 
 export type ChatMessageRequest = { conversationId: string; messageId: string; text: string };

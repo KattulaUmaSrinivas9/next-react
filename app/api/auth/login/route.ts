@@ -10,10 +10,11 @@ function passwordsMatch(expected: string, actual: string) {
 }
 
 export async function POST(request: Request) {
+  const expectedUsername = process.env.CHAT_DEMO_USERNAME?.trim().toLowerCase();
   const expectedPassword = process.env.CHAT_DEMO_PASSWORD;
   const sessionSecret = process.env.CHAT_SESSION_SECRET;
-  if (!expectedPassword || !sessionSecret) {
-    return Response.json({ error: "Set CHAT_DEMO_PASSWORD and CHAT_SESSION_SECRET on the server." }, { status: 503 });
+  if (!expectedUsername || !expectedPassword || !sessionSecret) {
+    return Response.json({ error: "Set CHAT_DEMO_USERNAME, CHAT_DEMO_PASSWORD, and CHAT_SESSION_SECRET on the server." }, { status: 503 });
   }
 
   let body: unknown;
@@ -33,11 +34,11 @@ export async function POST(request: Request) {
   if (!username || username.length > 64 || !password) {
     return Response.json({ error: "Enter a username and password." }, { status: 400 });
   }
-  if (!passwordsMatch(expectedPassword, password)) {
-    return Response.json({ error: "Incorrect password." }, { status: 401 });
+  if (!passwordsMatch(expectedUsername, username.toLowerCase()) || !passwordsMatch(expectedPassword, password)) {
+    return Response.json({ error: "Incorrect username or password." }, { status: 401 });
   }
 
-  const userId = username.toLowerCase();
+  const userId = expectedUsername;
   const token = createChatSession(userId);
   return Response.json(
     { userId },

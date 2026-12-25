@@ -1,35 +1,28 @@
 # Python chat worker
 
-The worker consumes chat requests from RabbitMQ, runs the current SQL/demo response logic, and publishes results to a RabbitMQ fanout exchange. Each active Next.js Socket.IO instance has one temporary queue that receives response copies; it emits only replies for rooms connected to that instance.
+The Python worker consumes chat requests from RabbitMQ. It embeds natural-language questions, retrieves the latest published schema index from Neon pgvector, expands relevant join paths, generates read-only SQL, runs it against PostgreSQL, and publishes JSON table or chart responses back through RabbitMQ.
 
 ## Environment
 
-Configure these values in `python-worker/.env` locally and in the monorepo Vercel project's Production environment:
+Configure these values in `python-worker/.env` locally and in the Python worker's production environment:
 
-- `RABBITMQ_URL`: broker URL reachable from both Vercel and the Python process (`amqp://` locally or `amqps://` for hosted TLS brokers).
+- `RABBITMQ_URL`: broker URL reachable by both Next.js and Python.
 - `CHAT_REQUEST_QUEUE`: durable request queue; default `chat.requests`.
-- `CHAT_RESPONSE_EXCHANGE`: durable fanout exchange; default `chat.responses.fanout`.
+- `CHAT_RESPONSE_EXCHANGE`: durable fanout response exchange; default `chat.responses.fanout`.
 - `CHAT_WORKER_PREFETCH`: concurrent unacknowledged requests; default `1`.
-- `DATABASE_URL`: optional Neon PostgreSQL URL for direct read-only SQL messages.
+- `VECTOR_DATABASE_URL`: Neon URL for the schema trainer's `ai.schema_versions`, `ai.schema_documents`, and `ai.schema_relationships` tables.
+- `DATABASE_URL`: business database URL used for SQL execution. Use a database role with read-only grants.
+- `OPENAI_API_KEY`: used for question embeddings and SQL generation. Keep it in environment secrets, never in source control.
+- `OPENAI_EMBEDDING_MODEL`: default `text-embedding-3-small`; it must match the model used by the schema trainer.
+- `OPENAI_CHAT_MODEL`: SQL generation model; default `gpt-4.1-mini`.
+- `SCHEMA_RETRIEVAL_TOP_K`: nearest schema documents; default `12`.
+- `SCHEMA_RELATIONSHIP_MAX_HOPS`: maximum join-path length; default `4`.
 
-The Next.js app must use the same broker URL, request queue, and response exchange. Replies are live-only; they are not retained when no Socket.IO instance is subscribed. This matches the former Redis Pub/Sub behavior.
+If the index and business data live in the same Neon database, set `VECTOR_DATABASE_URL` and `DATABASE_URL` to the same URL. They remain separate settings so they can use separate read-only roles or separate databases later.
 
 ## Local development
 
-Copy `.env.example` to `.env` and set `RABBITMQ_URL`. Run a local RabbitMQ broker (Docker example):
-
-```powershell
-docker run --rm --name chat-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
-```
-
-In one terminal, from the monorepo root:
-
-```powershell
-npm install
-npm run dev
-```
-
-In another terminal, from `python-worker`:
+Copy `.env.example` to `.env`, replace every placeholder with your own values, and keep `.env` private. Start RabbitMQ and run the Next.js app as described in the root README. From `python-worker`:
 
 ```powershell
 py -m venv .venv
@@ -38,20 +31,20 @@ py -m pip install -e .
 uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000
 ```
 
-The FastAPI lifespan starts the RabbitMQ consumer. `/health` only confirms the HTTP process is up; check worker logs for `chat.worker.started` and `chat.queue.message_received`.
+The FastAPI lifespan starts the RabbitMQ consumer. `/health` confirms only that the HTTP process is up; check logs for `chat.worker.started` and `chat.queue.message_received` to confirm queue consumption.
 
-## Production
+## Query behavior
 
-The worker runs as the `chat-python-worker` Vercel Daemon in the monorepo. Set `RABBITMQ_URL`, the matching queue/exchange names, and `DATABASE_URL` (if using SQL) in the Vercel Production environment. Vercel Queues, Redis, `NEXT_API_BASE_URL`, and callback secrets are no longer part of this flow.
+Natural-language questions are embedded with the trainer's embedding model. The worker finds the latest published schema version, retrieves the nearest schema documents, and adds stored relationship paths between retrieved tables. The SQL model receives that context and must return one `SELECT` or `WITH ... SELECT` statement.
 
-## SQL messages
+Generated SQL is parsed, limited to retrieved tables, executed in a read-only transaction with a 10-second statement timeout, and limited to 500 rows. Directly pasted `SELECT` queries remain supported. A read-only database role is still required.
 
-Send a single `SELECT` or `WITH ... SELECT` statement; Markdown SQL fences are accepted. Queries run in a read-only PostgreSQL transaction, have a 10-second statement timeout, and return at most 500 rows. A Neon role with read-only grants is still required. Other text uses the demo response builder until text-to-SQL is added.
+The worker returns the existing frontend contract. It returns a table by default, or a chart response when the model's chart choice and result columns validate. Numeric database values remain JSON numbers for charts.
 
 ## Message flow
 
 1. Next.js publishes `{ userId, conversationId, messageId, text, createdAt }` to the durable request queue.
-2. Python consumes, processes, and publishes `{ userId, conversationId, messageId, response }` to the fanout response exchange.
-3. RabbitMQ copies the response to each active Next.js instance queue. Each instance emits only if it has the matching user/conversation room, then acknowledges its copy after a browser acknowledgment.
+2. Python retrieves schema context, generates and validates SQL, executes it, and formats `{ type: "table" | "chart", ... }` JSON.
+3. Python publishes `{ userId, conversationId, messageId, response }` to the fanout exchange; active Next.js Socket.IO instances deliver it to the matching user/conversation room.
 
-RabbitMQ request delivery is at least once. A retry can process a request more than once, so future side effects must be idempotent. The temporary response queues are removed when their Socket.IO instance stops consuming.
+RabbitMQ request delivery is at least once, so a request can be processed more than once. The temporary response queues are live-only and are removed when their Socket.IO instance stops consuming.

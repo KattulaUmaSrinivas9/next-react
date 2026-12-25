@@ -11,8 +11,8 @@ from urllib.parse import urlsplit
 import aio_pika
 from aio_pika import DeliveryMode, ExchangeType, Message
 
-from app.response_builder import build_demo_response
 from app.sql_execution import execute_read_query, resolve_sql_query
+from app.text_to_sql import answer_question
 
 logger = logging.getLogger(__name__)
 
@@ -74,7 +74,7 @@ async def process_chat_message(message: dict[str, object]) -> dict[str, object]:
                 "content": "The SQL query failed unexpectedly. Check the Python worker logs and try again.",
             }
     else:
-        chat_response = build_demo_response(text)
+        chat_response = await answer_question(text)
 
     result = {
         "userId": user_id,
