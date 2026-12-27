@@ -90,6 +90,13 @@ def _cell_value(value: Any) -> str | int | float:
     return str(value)[:4000]
 
 
+def _is_id_column(column_name: str) -> bool:
+    """Hide ID fields from every tabular result, including aliased columns."""
+    camel_case_name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", column_name)
+    normalized_name = re.sub(r"[^a-z0-9]+", "_", camel_case_name.casefold()).strip("_")
+    return re.search(r"(?:^|_)id(?:_|$)", normalized_name) is not None
+
+
 def _run_query(query: str, database_url: str) -> dict[str, Any]:
     with psycopg.connect(database_url, connect_timeout=10) as connection:
         with connection.cursor() as cursor:
@@ -98,10 +105,15 @@ def _run_query(query: str, database_url: str) -> dict[str, Any]:
             cursor.execute(query)
             if cursor.description is None:
                 return {"type": "table", "title": "Query results", "columns": [], "rows": []}
-            columns = [column.name for column in cursor.description]
+            all_columns = [column.name for column in cursor.description]
+            visible_indexes = [
+                index for index, column_name in enumerate(all_columns)
+                if not _is_id_column(column_name)
+            ]
+            columns = [all_columns[index] for index in visible_indexes]
             fetched = cursor.fetchmany(MAX_RESULT_ROWS + 1)
     rows = [
-        {column: _cell_value(value) for column, value in zip(columns, row)}
+        {column: _cell_value(row[index]) for column, index in zip(columns, visible_indexes)}
         for row in fetched[:MAX_RESULT_ROWS]
     ]
     title = f"Query results (first {MAX_RESULT_ROWS} rows)" if len(fetched) > MAX_RESULT_ROWS else "Query results"

@@ -136,6 +136,7 @@ export default function Portfolio() {
           <div className="hero-actions"><a className="button button-primary" href="#work">Browse my work <ArrowDown size={16} aria-hidden="true" /></a><a className="text-link" href="mailto:umasrinivas9k@gmail.com"><Mail size={16} aria-hidden="true" /> Get in touch</a></div>
           <div className="hero-meta"><span><Code2 size={14} /> UI · Full Stack</span><span>10 years building for the web</span></div>
         </div>
+        <div className="hero-visual-column">
         <div className={motionPaused ? "hero-art motion-paused" : "hero-art"} aria-label="Portrait surrounded by interactive technology stars" role="group" onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           const x = (event.clientX - bounds.left) / bounds.width - 0.5;
@@ -180,6 +181,11 @@ export default function Portfolio() {
             <span className="orbit-tech orbit-tech-four"><span>Applied AI</span></span><span className="orbit-tech orbit-tech-five"><span>AWS</span></span><span className="orbit-tech orbit-tech-six"><span>Java</span></span><span className="orbit-tech orbit-tech-eight"><span>Python</span></span>
           </div>
           <div className="portrait-frame"><Image src="/photo.png" alt="Portrait of K. Uma Srinivas" width={220} height={220} priority className="portrait-image" /></div>
+        </div>
+        <a className="hero-project-link" href="/projects/ai-data-assistant" aria-label="View the AI Data Assistant independent project">
+          <span className="hero-project-copy"><span className="hero-project-kicker">AI PRODUCT · BUSINESS INTELLIGENCE</span><strong>AI Data Assistant</strong></span>
+          <span className="hero-project-action">Explore Product <ArrowUpRight size={14} aria-hidden="true" /></span>
+        </a>
         </div>
         <div className="hero-bottom"><span><span className="hero-specialty-highlight">FRONTEND × FULL STACK × PRODUCT THINKING × APPLIED AI</span></span><a href="#about" aria-label="Scroll to about"><ArrowDown size={16} /></a><span>SCROLL TO EXPLORE</span></div>
       </section>

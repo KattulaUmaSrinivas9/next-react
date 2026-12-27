@@ -22,7 +22,7 @@
   z-index: 50;
   display: flex;
   width: min(390px, calc(100vw - 24px));
-  height: min(620px, calc(100dvh - 24px));
+  height: min(500px, calc(100dvh - 24px));
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #d6dbe3;
@@ -99,5 +99,5 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 @media (max-width: 520px) {
-  .chatWindow { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: calc(100dvh - 16px); }
+  .chatWindow { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: min(500px, calc(100dvh - 16px)); }
 }
