@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
 import styles from "./page.module.css";
@@ -37,14 +37,14 @@ export default function DiagramViewer() {
   useEffect(() => {
     if (!expanded) return;
     closeButton.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") setExpanded(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [expanded]);
 
-  function onTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  function onTabKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const currentIndex = diagrams.findIndex((diagram) => diagram.id === activeId);
