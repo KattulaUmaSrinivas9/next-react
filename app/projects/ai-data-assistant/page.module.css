@@ -92,9 +92,11 @@
 .diagramTab, .diagramTabActive { min-height: 34px; padding: 0 13px; border: 1px solid transparent; background: transparent; color: #a7bcb6; font-size: 9px; font-weight: 700; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
 .diagramTab:hover { color: var(--text); background: rgba(115, 213, 208, .06); }
 .diagramTabActive { border-color: #315158; background: #0b1d23; color: var(--lime); }
-.diagramTab:focus-visible, .diagramTabActive:focus-visible, .diagramExpand:focus-visible, .diagramClose:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.diagramTab:focus-visible, .diagramTabActive:focus-visible, .diagramExpand:focus-visible, .diagramSignOut:focus-visible, .diagramClose:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 .diagramExpand { display: inline-flex; min-height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #315158; background: #10262c; color: var(--text); font-size: 9px; font-weight: 700; cursor: pointer; transition: border-color .18s, color .18s, background .18s; }
 .diagramExpand:hover, .diagramClose:hover { border-color: var(--lime); color: var(--lime); background: #163039; }
+.diagramSignOut { display: inline-flex; min-height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid #315158; background: transparent; color: #a7bcb6; font-size: 9px; cursor: pointer; }
+.diagramSignOut:hover { border-color: #d58e6b; color: #ffb19b; }
 .diagramPanel { padding-top: 10px; }
 .diagramOverlay { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(3, 10, 13, .88); backdrop-filter: blur(7px); }
 .diagramOverlayContent { display: flex; width: min(96vw, 1500px); height: min(94vh, 1200px); flex-direction: column; padding: 14px; border: 1px solid #315158; background: #09171c; box-shadow: 0 30px 90px rgba(0, 0, 0, .55); }
@@ -109,7 +111,47 @@
   .diagramToolbar { gap: 6px; }
   .diagramTabs { gap: 2px; }
   .diagramTab, .diagramTabActive { padding: 0 8px; font-size: 8px; }
-  .diagramExpand { gap: 5px; padding: 0 8px; font-size: 8px; }
+  .diagramExpand, .diagramSignOut { gap: 5px; padding: 0 8px; font-size: 8px; }
   .diagramOverlay { padding: 10px; }
   .diagramOverlayContent { width: 100%; height: 96vh; padding: 9px; }
+}
+
+.diagramProtectedFrame { position: relative; }
+.diagramBlurred { filter: blur(7px); transform: scale(1.015); user-select: none; pointer-events: none; }
+.diagramAccessOverlay { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(5, 15, 19, .23); }
+.diagramAccessCard { width: min(100%, 340px); padding: 25px; border: 1px solid rgba(115, 213, 208, .48); background: rgba(7, 21, 27, .96); color: var(--text); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); backdrop-filter: blur(14px); }
+.diagramLock { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(201, 243, 106, .45); border-radius: 50%; color: var(--lime); }
+.diagramAccessEyebrow { margin: 15px 0 0; color: var(--aqua); font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.diagramAccessCard h3 { margin: 8px 0 0; color: var(--text); font: 400 24px/1.12 Georgia, serif; letter-spacing: -.035em; }
+.diagramAccessDescription { margin: 9px 0 17px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.diagramAccessForm { display: grid; gap: 11px; }
+.diagramAccessForm label { display: grid; gap: 5px; color: #b7c8c2; font-size: 9px; font-weight: 700; }
+.diagramAccessForm input { width: 100%; min-height: 38px; padding: 0 10px; border: 1px solid #315158; border-radius: 0; outline: none; background: #0a1a1f; color: var(--text); font: inherit; }
+.diagramAccessForm input:focus { border-color: var(--aqua); box-shadow: 0 0 0 2px rgba(115, 213, 208, .12); }
+.diagramAccessForm button { min-height: 40px; margin-top: 3px; border: 1px solid var(--lime); background: var(--lime); color: #101a16; font-size: 9px; font-weight: 800; cursor: pointer; }
+.diagramAccessForm button:disabled { opacity: .65; cursor: wait; }
+.diagramAccessError { margin: 0; color: #ff9a8f; font-size: 9px; line-height: 1.5; }
+.diagramOverlayImage { position: relative; }
+.diagramExpandedFrame { display: grid; width: 100%; height: 100%; min-height: 0; place-items: center; }
+.diagramExpandedFrame :global(img) { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 900px) {
+  .diagramAccessCard { width: min(100%, 300px); padding: 20px; }
+  .diagramAccessCard h3 { font-size: 22px; }
+  .diagramAccessForm { gap: 9px; }
+}
+
+@media (max-width: 650px) {
+  .diagramAccessOverlay { padding: 10px; }
+  .diagramLockedFrame { min-height: 360px; }
+  .diagramLockedFrame .architectureFigure { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; width: 100%; margin: 0; }
+  .diagramLockedFrame .architectureFigure :global(img) { width: 100%; height: auto; }
+  .diagramAccessCard { width: min(100%, 270px); padding: 15px; }
+  .diagramLock { width: 32px; height: 32px; }
+  .diagramAccessEyebrow { margin-top: 11px; font-size: 7px; }
+  .diagramAccessCard h3 { margin-top: 6px; font-size: 19px; }
+  .diagramAccessDescription { margin: 7px 0 12px; font-size: 9px; }
+  .diagramAccessForm { gap: 8px; }
+  .diagramAccessForm input { min-height: 34px; }
+  .diagramAccessForm button { min-height: 36px; }
 }

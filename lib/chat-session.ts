@@ -1,9 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const CHAT_SESSION_COOKIE = "chat_session";
-const SESSION_LIFETIME_SECONDS = 60 * 60 * 24 * 7;
+const SESSION_LIFETIME_SECONDS = 60 * 60;
 
-type SessionPayload = { userId: string; expiresAt: number };
+type SessionPayload = { userId: string; issuedAt: number; expiresAt: number };
 
 function sessionSecret() {
   return process.env.CHAT_SESSION_SECRET;
@@ -17,9 +17,11 @@ export function createChatSession(userId: string) {
   const secret = sessionSecret();
   if (!secret) throw new Error("CHAT_SESSION_SECRET is not configured.");
 
+  const issuedAt = Date.now();
   const payload: SessionPayload = {
     userId,
-    expiresAt: Date.now() + SESSION_LIFETIME_SECONDS * 1000,
+    issuedAt,
+    expiresAt: issuedAt + SESSION_LIFETIME_SECONDS * 1000,
   };
   const encodedPayload = Buffer.from(JSON.stringify(payload)).toString("base64url");
   return `${encodedPayload}.${signature(encodedPayload, secret)}`;
@@ -43,7 +45,12 @@ export function getChatSessionUserId(cookieHeader: string | null | undefined) {
 
   try {
     const payload = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8")) as SessionPayload;
-    if (typeof payload.userId !== "string" || !payload.userId || payload.expiresAt <= Date.now()) return null;
+    if (
+      typeof payload.userId !== "string" || !payload.userId ||
+      typeof payload.issuedAt !== "number" || typeof payload.expiresAt !== "number" ||
+      payload.expiresAt <= Date.now() ||
+      payload.expiresAt - payload.issuedAt > SESSION_LIFETIME_SECONDS * 1000
+    ) return null;
     return payload.userId;
   } catch {
     return null;
