@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Code2, Layers3, Mail, Menu, Pause, Play, Sparkles, X } from "lucide-react";
+import { ProductTransitionLink } from "@/components/navigation/product-transition";
 
 const projects = [
   {
@@ -182,10 +183,10 @@ export default function Portfolio() {
           </div>
           <div className="portrait-frame"><Image src="/photo.png" alt="Portrait of K. Uma Srinivas" width={220} height={220} priority className="portrait-image" /></div>
         </div>
-        <a className="hero-project-link" href="/projects/ai-data-assistant" aria-label="View the AI Data Assistant independent project">
+        <ProductTransitionLink className="hero-project-link" href="/projects/ai-data-assistant" aria-label="View the AI Data Assistant product">
           <span className="hero-project-copy"><span className="hero-project-kicker">AI PRODUCT · BUSINESS INTELLIGENCE</span><strong>AI Data Assistant</strong></span>
-          <span className="hero-project-action">Explore Product <ArrowUpRight size={14} aria-hidden="true" /></span>
-        </a>
+          <span className="hero-project-action">See the product <ArrowUpRight size={14} aria-hidden="true" /></span>
+        </ProductTransitionLink>
         </div>
         <div className="hero-bottom"><span><span className="hero-specialty-highlight">FRONTEND × FULL STACK × PRODUCT THINKING × APPLIED AI</span></span><a href="#about" aria-label="Scroll to about"><ArrowDown size={16} /></a><span>SCROLL TO EXPLORE</span></div>
       </section>

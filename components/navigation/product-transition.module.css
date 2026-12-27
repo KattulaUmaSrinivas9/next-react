@@ -1,0 +1,17 @@
+.overlay { position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.lightTheme { background: radial-gradient(ellipse at 50% 50%, rgba(196, 232, 202, .58), transparent 38%), radial-gradient(ellipse at 72% 24%, rgba(244, 119, 91, .1), transparent 31%), #f3f0e9; }
+.darkTheme { background: radial-gradient(ellipse at 50% 50%, rgba(37, 106, 112, .25), transparent 38%), #071013; }
+.launch { animation: overlay-in .25s ease-out both; }
+.reveal { animation: overlay-out .22s ease-in both; pointer-events: none; }
+.skull { position: relative; z-index: 1; width: min(210px, 58vw); height: min(220px, 62vw); overflow: visible; filter: drop-shadow(0 16px 30px rgba(24, 34, 36, .16)); animation: skull-float 2.6s ease-in-out infinite; }
+.skullOutline { stroke: #263b32; stroke-width: 1.7; }
+.darkTheme .skull { filter: drop-shadow(0 0 24px rgba(104, 221, 207, .2)); }
+.darkTheme .skullOutline { stroke: #b4e4d7; }
+.darkTheme .eyeLeft, .darkTheme .eyeRight { fill: #aafff4; }
+.eyeLeft, .eyeRight { transform-box: fill-box; transform-origin: center; filter: url(#eye-glow); animation: eyes-charge 1.35s ease-in-out infinite alternate; }
+.eyeRight { animation-delay: .18s; }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-out { to { opacity: 0; } }
+@keyframes skull-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+@keyframes eyes-charge { from { opacity: .46; transform: scale(.82); } to { opacity: 1; transform: scale(1.13); } }
+@media (prefers-reduced-motion: reduce) { .skull, .eyeLeft, .eyeRight { animation: none; } .launch, .reveal { animation-duration: .01ms; } }

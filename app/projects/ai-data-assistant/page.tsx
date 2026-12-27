@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import DiagramViewer from "./diagram-viewer";
+import { ProductTransitionLink } from "@/components/navigation/product-transition";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -22,10 +23,10 @@ export default function AiDataAssistantPage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className={styles.wordmark} href="/#top" aria-label="Uma Srinivas portfolio home">
+        <ProductTransitionLink className={styles.wordmark} href="/" aria-label="Uma Srinivas portfolio home">
           <span className={styles.mark}>K<span>.</span></span><span>UMA SRINIVAS</span>
-        </Link>
-        <Link className={styles.backLink} href="/#work"><ArrowLeft size={15} aria-hidden="true" /> Back to portfolio</Link>
+        </ProductTransitionLink>
+        <ProductTransitionLink className={styles.backLink} href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to portfolio</ProductTransitionLink>
       </header>
 
       <div className={styles.wrap}>
@@ -126,7 +127,7 @@ export default function AiDataAssistantPage() {
           <p className={styles.kicker}>A REUSABLE APPROACH TO BUSINESS REPORTING</p>
           <h2>Give the framework the context.<br /><em>Let teams ask better questions.</em></h2>
           <div className={styles.closingLinks}>
-            <Link href="/#work"><ArrowLeft size={15} aria-hidden="true" /> Back to selected work</Link>
+            <ProductTransitionLink href="/#work"><ArrowLeft size={15} aria-hidden="true" /> Back to selected work</ProductTransitionLink>
             <Link href="mailto:umasrinivas9k@gmail.com">Get in touch <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </section>

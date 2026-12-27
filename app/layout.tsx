@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ReactNode } from "react";
 import Chatbot from "@/components/chatbot";
+import { ProductTransitionProvider } from "@/components/navigation/product-transition";
 
 export const metadata: Metadata = {
   title: "Uma Srinivas | UI Full Stack Engineer",
@@ -12,8 +13,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        {children}
-        <Chatbot />
+        <ProductTransitionProvider>
+          {children}
+          <Chatbot />
+        </ProductTransitionProvider>
       </body>
     </html>
   );
