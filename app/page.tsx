@@ -7,60 +7,69 @@ import { ProductTransitionLink } from "@/components/navigation/product-transitio
 
 const projects = [
   {
-    number: "01", category: "Commerce · Product Experience", title: "Walmart Savings & Subscriptions",
+    number: "01", category: "Wireless · Customer Experience", title: "AT&T WAM",
+    subtitle: "Shared account journeys built for wireless customers.",
+    description: "Customer-facing account and wireless experiences delivered across seven business journeys in a shared Nx monorepo. The work brings together reusable, accessible React and Next.js applications, full-stack integrations, and legacy flow modernization.",
+    work: ["Improved consistency across seven customer-facing journeys by shaping reusable, responsive, WCAG-compliant experiences with product, UX, and engineering teams", "Shipped 12 features across account, profile, registration, and wireless journeys, including One Connect, earning stakeholder recognition for delivery quality", "Modernized five legacy Order Details flows and integrated backend services for complex, multi-step account journeys", "Supported dependable delivery with 90%+ unit test coverage, zero critical SonarQube or Veracode findings, and Jira-linked specifications for AI-assisted development"],
+    stack: ["React", "Next.js", "Nx", "CMS", "WCAG", "Windsurf"], accent: "blue",
+    links: [{ label: "AT&T", href: "https://www.att.com" }],
+  },
+  {
+    number: "02", category: "Analytics · Retail", title: "Walmart Traffic Sense",
+    subtitle: "Making customer behavior easier to understand.",
+    description: "An internal analytics dashboard built to give teams more ownership of their data and reduce reliance on third-party analytics. The experience centers on clear KPIs, drill-down analysis, and useful export workflows.",
+    work: ["Gave teams more ownership of analytics reporting and reduced reliance on third-party tools", "Made key performance indicators easier to interpret with focused dashboards and visual summaries", "Enabled deeper analysis through drill-down, filtering, and export workflows", "Kept reporting dependable by integrating backend services and validating analytics tracking across releases"],
+    stack: ["React", "Next.js", "Java", "Spring Boot", "BigQuery", "REST APIs", "AG Grid", "AM Charts", "Accessibility"], accent: "lilac",
+    links: [],
+  },
+  {
+    number: "03", category: "Commerce · Product Experience", title: "Walmart Savings & Subscriptions",
     subtitle: "Accessible shopping flows, from savings to subscriptions.",
     description: "Responsive savings pages and server-rendered subscription flows built with reusable UI components. The work focused on accessibility, performance, and clear end-to-end customer journeys across devices.",
-    work: ["Turned Figma designs into a responsive Savings experience built around accessible, clear shopping flows", "Delivered server-rendered subscription journeys and reusable UI components", "Improved page stability and data delivery through GraphQL, feature flags, lazy loading, and API caching"],
-    stack: ["Next.js", "React", "GraphQL", "WCAG"], accent: "mint",
+    work: ["Made savings easier to discover through clear, accessible shopping journeys across devices", "Simplified subscription management with reusable, server-rendered customer flows", "Improved page stability and responsiveness with feature flags, lazy loading, GraphQL, and API caching"],
+    stack: ["Next.js", "React", "Node.js", "GraphQL", "WCAG"], accent: "mint",
     links: [
       { label: "Walmart Savings", href: "https://www.walmart.com/savings" },
       { label: "Walmart Subscriptions", href: "https://www.walmart.com/subscriptions" },
     ],
   },
   {
-    number: "02", category: "Analytics · Retail", title: "Traffic Sense",
-    subtitle: "Making customer behavior easier to understand.",
-    description: "An internal analytics dashboard built to give teams more ownership of their data and reduce reliance on third-party analytics. The experience centers on clear KPIs, drill-down analysis, and useful export workflows.",
-    work: ["Led UI delivery for an internal analytics dashboard that gives teams more ownership of their reporting workflows", "Built Java/Spring Boot REST APIs for Walmart’s Traffic Sense analytics workflows", "Translated product and analytics requirements into focused KPI views with AG Grid and AM Charts", "Built drill-down, filtering, and export flows so users can move from summary metrics to useful detail", "Validated analytics tracking across releases to keep reported activity dependable"],
-    stack: ["React", "Next.js", "Java", "Spring Boot", "REST APIs", "AG Grid", "AM Charts", "Accessibility"], accent: "lilac",
-    links: [],
-  },
-  {
-    number: "03", category: "Energy · Customer Experience", title: "DE Texas Acquisition",
+    number: "04", category: "Energy · Customer Experience", title: "DE Texas Acquisition",
     subtitle: "One place for plans, usage, and payments.",
     description: "A mobile-responsive energy web application for managing customer profiles, electricity plans, terms, utilization, and payments, designed around clear user workflows.",
-    work: ["Led wireframe design and delivery of mobile-ready journeys for profiles, plans, usage, and payments", "Built enrollment and payment experiences with Next.js SSR/SSG and dynamic routes", "Integrated Cognito authentication and JWT-secured Spring REST APIs; validated an App Router/AWS Lambda proof of concept", "Created multilingual, WCAG 2.1 React/Storybook components and raised unit test coverage above 80%"],
-    stack: ["React", "Next.js", "TypeScript", "Spring Boot", "REST APIs", "AWS Cognito", "WCAG 2.1"], accent: "blue",
+    work: ["Brought customer profiles, energy plans, usage, and payments into clear mobile-ready journeys", "Made enrollment and payment flows easier to access with responsive, server-rendered experiences", "Protected account workflows through authenticated integrations with customer and billing services", "Expanded access with multilingual, WCAG 2.1 components and raised unit test coverage above 80%"],
+    stack: ["React", "Next.js", "TypeScript", "Spring Boot", "REST APIs", "AWS Cognito", "Python", "FastAPI", "WCAG 2.1"], accent: "blue",
     links: [{ label: "Direct Energy", href: "https://www.directenergy.com/" }],
   },
   {
-    number: "04", category: "Enterprise · Operations Platform", title: "Omnia",
+    number: "05", category: "Enterprise · Operations Platform", title: "Omnia",
     subtitle: "A configurable platform for web, desktop, and service operations.",
     description: "A suite of web and desktop applications for managing users, releases, regional flags, and service workflows. Dashboards surfaced container and process logs, while configurable services connected the UI to backend systems.",
-    work: ["Shipped responsive, WCAG 2.1 workflows directly from product journeys and Figma/Sketch designs", "Built the admin application from scratch for user access, releases, and regional feature flags", "Delivered Next.js web and Electron desktop clients alongside Python/FastAPI REST APIs and Java services", "Secured API workflows with OAuth2/JWT and streamed live container/process logs to dashboards over sockets"],
+    work: ["Made service and release operations available through responsive web and desktop workflows", "Enabled teams to manage user access, releases, and regional feature flags in a new admin application", "Improved operational visibility by streaming container and process logs into dashboards", "Secured cross-service workflows with authenticated APIs and shared backend integrations"],
     stack: ["React", "Next.js", "Electron", "FastAPI", "OAuth2 / JWT", "Sockets", "WCAG 2.1"], accent: "lilac",
     links: [{ label: "About Entain", href: "https://www.entaingroup.com/about-entain/" }],
   },
   {
-    number: "05", category: "SaaS · Conversational AI", title: "Techforce Chatbot",
+    number: "06", category: "SaaS · Conversational AI", title: "Techforce Chatbot",
     subtitle: "A configurable chatbot platform built from connected services.",
     description: "A multi-service chatbot product with a React interface, NLP training, chat history, feedback, and content management. The SaaS release brought together nine containerized services behind configurable environment settings.",
-    work: ["Built React dialog-modeler and catalogue features backed by Node/Express and NLP services", "Connected training, chat history, and feedback APIs across the product's microservices", "Queued NLP training jobs with RabbitMQ to avoid spawning every process at once and overloading VMs", "Packaged nine services into a Dockerized SaaS release and adapted build scripts for cloud marketplace delivery"],
-    stack: ["React", "Node.js", "RabbitMQ", "Elasticsearch", "Docker"], accent: "gold",
+    work: ["Helped teams configure chatbot conversations and content through dialog-modeling and catalogue workflows", "Connected training, chat history, and feedback into one multi-service product experience", "Kept NLP training workloads manageable with queued jobs instead of starting every process at once", "Prepared a nine-service SaaS release for cloud marketplace delivery"],
+    stack: ["React", "Node.js", "Python", "WebSockets", "RabbitMQ", "Elasticsearch", "Docker"], accent: "gold",
     links: [{ label: "Supervity", href: "https://www.supervity.ai/" }],
   },
   {
-    number: "06", category: "Education · Mobile", title: "Digital Books",
+    number: "07", category: "Education · Mobile", title: "Digital Books",
     subtitle: "Learning content that works across platforms.",
     description: "A digital books experience for web and mobile, with reusable Angular components and offline access. Automated content ingestion helped move book data and assets into MongoDB and AWS S3.",
-    work: ["Built reusable Angular and Ionic experiences for web, iOS, and Android digital books", "Added offline reading so learners could access books without a network connection", "Automated hierarchical book and asset ingestion into MongoDB and S3, reducing manual processing by 90%", "Implemented Java/Spring services and REST integrations for book, user, and assessment workflows"],
+    work: ["Expanded access to digital books across web, iOS, and Android, including offline reading for low-connectivity regions", "Cut new feature delivery time by 30% with a shared cross-platform application foundation", "Reduced manual content processing by 90% through automated ingestion pipelines", "Improved assessment and user-control workflows through optimized backend services"],
     stack: ["Angular", "Ionic", "TypeScript", "MongoDB", "AWS S3"], accent: "blue",
     links: [{ label: "OneLern Experience", href: "https://www.onelern.com/experience" }],
   },
 ];
 
 const experience = [
-  { years: "2025 — Now", company: "Walmart Inc.", role: "UI Full Stack Engineer", focus: "Retail analytics, subscriptions & accessible commerce", highlights: ["Lead delivery across internal analytics and customer-facing Savings and subscription experiences.", "Build secure REST APIs with Java/Spring Boot and JWT authorization, alongside Next.js SSR customer flows.", "Turn KPI requirements into interactive AG Grid and AM Charts views with filtering, drill-down, and export.", "Improve rendering and API performance; validate quality with over 90% unit test coverage, Playwright/TestCafe flows, and NVDA/VoiceOver checks."] },
+  { years: "Mar 2026 — Present", company: "AT&T", role: "Senior Software Engineer", focus: "Customer journeys · Frontend platform · Full stack", highlights: ["Drive frontend architecture and delivery across seven customer-facing journeys in a shared Nx monorepo, translating Figma specifications with product, UX, and engineering teams into reusable, responsive, WCAG-compliant React and Next.js applications.", "Shipped 12 customer-facing features across account management, profile, registration, and wireless journeys, including One Connect; recognized by stakeholders for delivery quality.", "Migrated five legacy Order Details flows into the shared Nx monorepo, improving code reuse, maintainability, and consistency across applications.", "Integrate backend services for account management and multi-step customer journeys.", "Maintain 90%+ unit test coverage across components, hooks, utilities, and workflows; address SonarQube and Veracode findings while maintaining zero critical findings.", "Use Windsurf and other AI coding tools with feature-specific Markdown specifications and Jira-linked technical documentation to support specification-driven development."] },
+  { years: "2025 — 2026", company: "Walmart Inc.", role: "UI Full Stack Engineer", focus: "Retail analytics, subscriptions & accessible commerce", highlights: ["Built Java/Spring Boot REST APIs for Walmart’s Traffic Sense analytics workflows.", "Led delivery across internal analytics and customer-facing Savings and subscription experiences.", "Delivered KPI dashboards using BigQuery, AG Grid, and AM Charts, with filtering, drill-down, and export workflows.", "Improved rendering and API performance; validated quality with over 90% unit test coverage, Playwright/TestCafe flows, and NVDA/VoiceOver checks."] },
   { years: "2023 — 2025", company: "Zelante Technologies", role: "Senior UI Developer", focus: "Energy customer experiences · NRG Energy", highlights: ["Led full-stack delivery of mobile-ready customer journeys for profiles, plans, usage, and payments.", "Built React/Next.js experiences and secure Spring REST integrations using Cognito and JWT; explored an App Router/AWS Lambda proof of concept.", "Created reusable, multilingual Storybook components meeting WCAG 2.1 and used SSR/SSG to improve first-load performance and SEO.", "Raised unit test coverage above 80% and reduced deployment errors by 30% through Jenkins and SonarQube workflows."] },
   { years: "2021 — 2023", company: "Ivy Comptech / Entain", role: "Senior Software Engineer", focus: "Omnia · Web, desktop & operations platform", highlights: ["Turned product journeys and UX designs into responsive, WCAG-aligned Next.js web and Electron desktop workflows.", "Created an admin application from scratch for user management, releases, and regional feature flags.", "Developed Python/FastAPI REST APIs and integrated Java microservices behind product workflows.", "Secured API access with OAuth2/JWT and streamed live container/process logs to dashboards over sockets."] },
   { years: "2019 — 2021", company: "Digitamize / Techforce.ai", role: "Full Stack Developer", focus: "Conversational AI · SaaS · Microservices", highlights: ["Built React chatbot and NLP Trainer features with Node/Express APIs for dialog modeling, training, chat history, and feedback.", "Designed RabbitMQ-backed NLP job queues to control concurrent workloads and prevent VM overload.", "Integrated Keycloak and ForgeRock authentication and supported migration of auth data from MongoDB to PostgreSQL.", "Dockerized nine services and prepared build/release scripts for cloud marketplace delivery."] },
@@ -70,7 +79,7 @@ const experience = [
 const skillGroups = {
   Frontend: ["HTML", "CSS", "JavaScript", "jQuery", "AJAX", "Bootstrap", "React", "Next.js", "Angular", "TypeScript", "WordPress", "Socket.IO", "Strapi Headless CMS", "Storybook", "JSON", "API integration"],
   Backend: ["Node.js", "Express.js", "Java", "Spring Boot", "JPA", "Thymeleaf", "Play Framework", "Python", "Bottle", "FastAPI", "Microsoft Bot Framework", "REST APIs", "GraphQL", "RabbitMQ"],
-  Data: ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "Elasticsearch", "AG Grid", "AM Charts"],
+  Data: ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "BigQuery", "Elasticsearch", "AG Grid", "AM Charts"],
   AI: ["Rasa", "TensorFlow", "Apache OpenNLP", "GitHub Copilot", "Claude Opus 4.6", "Wibey"],
   Testing: ["RTL / React Testing Library", "Jest", "Enzyme", "JUnit", "Playwright", "TestCafe", "WCAG 2.1", "NVDA / VoiceOver", "SonarQube"],
   DevOps: ["AWS", "CI/CD", "Docker", "Kubernetes", "NGINX", "Jenkins", "GitHub Actions", "Git", "TFS", "Bitbucket", "ESLint", "npm", "Webpack"],
@@ -124,8 +133,12 @@ export default function Portfolio() {
         <a className="wordmark" href="#top" aria-label="K. Uma Srinivas, home"><span className="wordmark-mark">K<span>.</span></span><span>UMA SRINIVAS</span></a>
         <button className="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
         <nav id="primary-navigation" className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
-          <a href="#work" onClick={() => setMenuOpen(false)}>Work</a><a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a><a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
-          <a className="nav-github" href="https://github.com/KattulaUmaSrinivas9" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}>Work</a>
+          <ProductTransitionLink href="/projects/ai-data-assistant" onClick={() => setMenuOpen(false)}>Product</ProductTransitionLink>
+          <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
+          <a className="nav-external" href="https://www.linkedin.com/feed/update/urn:li:activity:6713165668218499072" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>
+          <a className="nav-external" href="https://github.com/KattulaUmaSrinivas9" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
           <a className="nav-contact" href="mailto:umasrinivas9k@gmail.com">Let&apos;s talk <ArrowUpRight size={15} /></a>
         </nav>
       </header>
